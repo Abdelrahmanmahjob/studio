@@ -1,0 +1,11 @@
+.page {
+  min-height: 70vh;
+  padding-block: clamp(8rem, 13vw, 12rem) var(--space-section);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 88% 8%, color-mix(in srgb, var(--color-brand-cyan) 7%, transparent), transparent 35rem),
+    var(--color-background);
+}
+
+.container { position: relative; }
+.header { max-width: 66rem; margin-block-end: clamp(3rem, 6vw, 5.25rem); }

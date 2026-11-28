@@ -1,0 +1,648 @@
+/* All colors, type and motion values come from the global tokens in globals.css. */
+
+.hero {
+  --hero-navy: var(--color-brand-navy);
+  --hero-magenta: var(--color-brand-magenta);
+  --hero-cyan: var(--color-brand-cyan);
+  --hero-ivory: var(--color-brand-ivory);
+  --frame-inset: clamp(0.75rem, 2.4vw, 2.25rem);
+  --corner-size: clamp(1.1rem, 3vw, 2.75rem);
+
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  min-height: 100dvh;
+  place-items: center;
+  overflow: clip;
+  padding: 0;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 51% 27%,
+      color-mix(in srgb, var(--color-brand-navy-glow) 62%, transparent),
+      transparent 48%
+    ),
+    var(--hero-navy);
+  color: var(--hero-ivory);
+}
+
+/* Hidden until the GSAP intro takes over, so there is no flash of final content.
+   Reduced-motion users never match this rule. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not([data-intro])
+    :is([data-hero-viewfinder], [data-hero-description], [data-hero-actions]) {
+    opacity: 0;
+  }
+
+  .hero:not([data-intro]) [data-hero-line] {
+    transform: translateY(115%);
+  }
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  width: min(62vw, 54rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--hero-ivory) 5%, transparent);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.hero::before {
+  top: -48%;
+  inset-inline-start: -24%;
+}
+
+.hero::after {
+  right: -34%;
+  bottom: -60%;
+  border-color: color-mix(in srgb, var(--hero-magenta) 8%, transparent);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-inline: auto;
+  padding: clamp(5rem, 9vh, 7rem) var(--container-gutter);
+}
+
+/* ---------- Viewfinder ---------- */
+
+.viewfinder {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-brand-navy-deep);
+  isolation: isolate;
+}
+
+.mediaReveal,
+.mediaParallax,
+.fallback,
+.video,
+.mediaShade,
+.frame,
+.apertureLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mediaReveal {
+  overflow: hidden;
+  background: var(--color-brand-navy-shade);
+  clip-path: circle(145% at 50% 50%);
+}
+
+.fallback {
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    var(--color-brand-navy-light) 0,
+    var(--color-brand-navy-mid) 49%,
+    var(--color-brand-navy-deep) 100%
+  );
+}
+
+.fallbackAtmosphere {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(
+      ellipse at 18% 90%,
+      color-mix(in srgb, var(--hero-cyan) 15%, transparent),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 85% 15%,
+      color-mix(in srgb, var(--hero-magenta) 14%, transparent),
+      transparent 31%
+    );
+}
+
+.fallbackArtwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+.fallbackGrain {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 3px,
+    color-mix(in srgb, var(--color-pure-white) 1.1%, transparent) 4px
+  );
+  opacity: 0.3;
+}
+
+.fbSplashCyan {
+  fill: var(--hero-cyan);
+  fill-opacity: 0.12;
+}
+
+.fbSplashMagenta {
+  fill: var(--hero-magenta);
+  fill-opacity: 0.13;
+}
+
+.fbRingSheen,
+.fbRingIvory,
+.fbRingCyan,
+.fbLines {
+  fill: none;
+}
+
+.fbRingSheen {
+  stroke: url(#hero-fallback-sheen);
+  stroke-width: 2;
+}
+
+.fbRingIvory {
+  stroke: var(--hero-ivory);
+  stroke-opacity: 0.13;
+  stroke-width: 1;
+}
+
+.fbRingCyan {
+  stroke: var(--hero-cyan);
+  stroke-opacity: 0.22;
+  stroke-width: 1;
+}
+
+.fbLines {
+  stroke: var(--hero-ivory);
+  stroke-opacity: 0.3;
+  stroke-width: 2;
+}
+
+.fbDot {
+  fill: var(--hero-magenta);
+}
+
+.video {
+  z-index: 1;
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 0;
+  transition: opacity calc(var(--motion-slow) - 50ms) ease;
+}
+
+.videoReady {
+  opacity: 1;
+}
+
+/* A soft full-screen grade keeps centered copy legible over changing footage. */
+.mediaShade {
+  z-index: 2;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-brand-navy-overlay) 38%, transparent),
+      color-mix(in srgb, var(--color-brand-navy-overlay) 16%, transparent) 36%,
+      color-mix(in srgb, var(--color-brand-navy-overlay) 48%, transparent)
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      color-mix(in srgb, var(--color-brand-navy-overlay) 26%, transparent),
+      transparent 76%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-brand-navy-overlay) 10%, transparent),
+      transparent 35%,
+      color-mix(in srgb, var(--color-brand-navy-overlay) 38%, transparent)
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 55%,
+      color-mix(in srgb, var(--color-brand-navy-overlay) 35%, transparent)
+    );
+  pointer-events: none;
+}
+
+/* ---------- Aperture ---------- */
+
+.apertureLayer {
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.aperture {
+  width: clamp(11rem, 27vw, 20rem);
+  height: auto;
+  overflow: visible;
+  opacity: 0; /* GSAP reveals it; stays hidden for reduced motion */
+}
+
+.blade {
+  fill: url(#hero-blade-light);
+  stroke: var(--color-brand-navy-line);
+  stroke-opacity: 0.5;
+  stroke-width: 2;
+}
+
+.bladeCyan {
+  stroke: var(--hero-cyan);
+  stroke-opacity: 0.85;
+}
+
+.bladeMagenta {
+  stroke: var(--hero-magenta);
+  stroke-opacity: 0.85;
+}
+
+.rivet {
+  fill: var(--hero-navy);
+  stroke: var(--hero-ivory);
+  stroke-opacity: 0.6;
+  stroke-width: 1.5;
+}
+
+.apertureCore {
+  fill: var(--hero-navy);
+  stroke: var(--hero-ivory);
+  stroke-opacity: 0.8;
+  stroke-width: 2;
+}
+
+.apertureRing {
+  fill: none;
+  stroke: var(--hero-ivory);
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+  stroke-dasharray: 1; /* pathLength=1: GSAP draws it via stroke-dashoffset */
+  transform: rotate(-90deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.apertureRingAccent {
+  stroke: var(--hero-cyan);
+  stroke-opacity: 0.45;
+}
+
+/* ---------- Frame ---------- */
+
+.frame {
+  z-index: 5;
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  width: var(--corner-size);
+  height: var(--corner-size);
+  border: 0 solid color-mix(in srgb, var(--hero-ivory) 85%, transparent);
+}
+
+.cornerTl {
+  top: var(--frame-inset);
+  left: var(--frame-inset);
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.cornerTr {
+  top: var(--frame-inset);
+  right: var(--frame-inset);
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.cornerBl {
+  bottom: var(--frame-inset);
+  left: var(--frame-inset);
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.cornerBr {
+  right: var(--frame-inset);
+  bottom: var(--frame-inset);
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.tick {
+  position: absolute;
+  background: color-mix(in srgb, var(--hero-ivory) 38%, transparent);
+}
+
+.tickTop,
+.tickBottom {
+  left: 50%;
+  width: 1.5px;
+  height: 1rem;
+}
+
+.tickTop {
+  top: 0.6rem;
+}
+
+.tickBottom {
+  bottom: 0.6rem;
+}
+
+.tickStart,
+.tickEnd {
+  top: 50%;
+  width: 1rem;
+  height: 1.5px;
+}
+
+.tickStart {
+  left: 0.6rem;
+}
+
+.tickEnd {
+  right: 0.6rem;
+}
+
+.reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(2.75rem, 6vw, 5rem);
+  height: auto;
+  translate: -50% -50%;
+  overflow: visible;
+}
+
+.reticleRing {
+  fill: none;
+  stroke: var(--hero-ivory);
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.reticleDot {
+  fill: var(--hero-magenta);
+}
+
+.recMark {
+  position: absolute;
+  top: calc(var(--frame-inset) + 0.1rem);
+  right: calc(var(--frame-inset) + var(--corner-size) + 0.75rem);
+  display: flex;
+  width: 0.68rem;
+  height: 0.68rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--hero-ivory) 55%, transparent);
+  border-radius: 50%;
+}
+
+.recMark span {
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: var(--hero-cyan);
+}
+
+/* Pointer depth: desktop mice only, never under reduced motion. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mediaParallax {
+    transform: translate3d(
+        calc(var(--pointer-x, 0) * -1.1%),
+        calc(var(--pointer-y, 0) * -0.9%),
+        0
+      )
+      scale(1.04);
+    will-change: transform;
+  }
+
+  .reticle {
+    transform: translate3d(
+      calc(var(--pointer-x, 0) * 14px),
+      calc(var(--pointer-y, 0) * 8px),
+      0
+    );
+    will-change: transform;
+  }
+}
+
+/* ---------- Copy ---------- */
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container-width);
+  text-align: center;
+}
+
+.headline {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  color: var(--hero-ivory);
+  font-family: var(--font-family-display);
+  font-size: min(var(--type-h1-size), 4.75rem);
+  font-weight: var(--type-weight-bold);
+  letter-spacing: var(--type-display-tracking);
+  line-height: var(--type-display-leading);
+  text-wrap: balance;
+}
+
+.hero[dir="rtl"] .headline {
+  letter-spacing: 0;
+  line-height: var(--type-heading-leading-rtl);
+}
+
+/* Mask with vertical breathing room so descenders and Arabic marks are not clipped. */
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+
+.line {
+  display: block;
+}
+
+.description {
+  margin: 0.9rem 0 0;
+  color: color-mix(in srgb, var(--hero-ivory) 76%, transparent);
+  font-family: var(--font-family-body);
+  font-size: var(--type-lead-size);
+  line-height: var(--type-body-leading);
+  text-wrap: balance;
+  text-shadow: 0 1px 18px
+    color-mix(in srgb, var(--color-brand-navy-deep) 82%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.action {
+  display: inline-flex;
+  min-height: 3.35rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 0.2rem 1.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.2rem;
+  font-family: var(--font-family-body);
+  font-size: 0.95rem;
+  font-weight: var(--type-weight-bold);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color var(--motion-normal) var(--ease-standard),
+    color var(--motion-normal) var(--ease-standard),
+    border-color var(--motion-normal) var(--ease-standard);
+}
+
+.hero[dir="rtl"] .action {
+  letter-spacing: 0;
+}
+
+.primaryAction {
+  border-color: var(--hero-magenta);
+  background: var(--hero-magenta);
+  color: var(--color-brand-ink);
+}
+
+.secondaryAction {
+  border-color: color-mix(in srgb, var(--hero-ivory) 48%, transparent);
+  background: color-mix(in srgb, var(--hero-navy) 24%, transparent);
+  color: var(--hero-ivory);
+}
+
+.arrow {
+  display: inline-block;
+  transition: translate var(--motion-normal) var(--ease-standard);
+}
+
+.hero[dir="rtl"] .arrow {
+  transform: scaleX(-1); /* ↗ becomes ↖ */
+}
+
+@media (hover: hover) {
+  .primaryAction:hover {
+    border-color: var(--color-brand-magenta-highlight);
+    background: var(--color-brand-magenta-highlight);
+  }
+
+  .secondaryAction:hover {
+    border-color: var(--hero-ivory);
+    background: color-mix(in srgb, var(--hero-ivory) 9%, transparent);
+  }
+
+  .action:hover .arrow {
+    translate: 3px -3px;
+  }
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--hero-cyan);
+  outline-offset: 4px;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet: 4:3, fewer decorative details */
+@media (max-width: 64rem) {
+  .tick {
+    display: none;
+  }
+
+  .aperture {
+    width: clamp(10rem, 34vw, 16rem);
+  }
+}
+
+/* Mobile: its own portrait composition, not a scaled-down desktop */
+@media (max-width: 48rem) {
+  .heroInner {
+    padding-inline: 1.15rem;
+  }
+
+  .headline {
+    font-size: min(var(--type-h1-size), 3.25rem);
+  }
+
+  .description {
+    max-width: 34rem;
+    margin: 0.7rem auto 0;
+    font-size: var(--type-body-size);
+  }
+
+  .actions {
+    gap: 0.7rem;
+    margin-top: 1.15rem;
+  }
+
+  .action {
+    min-height: 3.25rem;
+    padding-inline: 1.15rem;
+    font-size: 0.875rem;
+  }
+
+  .aperture {
+    width: clamp(9rem, 55vw, 13rem);
+  }
+
+  .reticle,
+  .recMark {
+    display: none;
+  }
+}
+
+@media (max-width: 23rem) {
+  .headline {
+    font-size: min(var(--type-h1-size), 2.45rem);
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .action {
+    width: min(100%, 19rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video,
+  .action,
+  .arrow {
+    transition-duration: 0.01ms;
+  }
+}

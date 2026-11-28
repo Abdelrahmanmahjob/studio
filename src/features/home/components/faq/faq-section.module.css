@@ -1,0 +1,118 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-section);
+  background:
+    radial-gradient(ellipse at 100% 75%, color-mix(in srgb, var(--color-brand-cyan) 7%, transparent), transparent 36rem),
+    var(--color-brand-navy-deep);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(3rem, 8vw, 8rem);
+  align-items: start;
+}
+
+.intro {
+  position: sticky;
+  top: calc(var(--navbar-height, 5rem) + 2rem);
+}
+
+.accordion {
+  border-top: 1px solid var(--color-border);
+}
+
+.item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.question {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) 2.5rem;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: center;
+  padding: 1.55rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-brand-ivory);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.question:focus-visible {
+  outline: 2px solid var(--color-brand-cyan);
+  outline-offset: 5px;
+}
+
+.questionText {
+  max-width: 42rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  font-weight: var(--type-weight-semibold);
+  line-height: var(--type-heading-leading);
+  text-wrap: pretty;
+  transition: color var(--motion-fast) var(--ease-standard);
+}
+
+.question:hover .questionText,
+.question[aria-expanded="true"] .questionText {
+  color: var(--color-brand-ivory-highlight);
+}
+
+.toggle {
+  display: grid;
+  width: 2.35rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-brand-magenta-highlight);
+  transition: border-color var(--motion-normal) var(--ease-standard), background-color var(--motion-normal) var(--ease-standard), transform var(--motion-normal) var(--ease-standard);
+}
+
+.toggle svg {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 1.7;
+}
+
+.question:hover .toggle {
+  transform: rotate(90deg);
+  border-color: var(--color-brand-magenta);
+  background: color-mix(in srgb, var(--color-brand-magenta) 9%, transparent);
+}
+
+.answerClip {
+  overflow: hidden;
+  grid-column: 1 / -1;
+}
+
+.answer {
+  max-width: 43rem;
+  margin: -0.1rem 0 1.7rem;
+  color: var(--color-text-muted);
+  line-height: var(--type-body-leading);
+  text-wrap: pretty;
+}
+
+@media (max-width: 54rem) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .intro {
+    position: static;
+  }
+}
+
+@media (max-width: 34rem) {
+  .question {
+    grid-template-columns: minmax(0, 1fr) 2.25rem;
+    gap: 0.6rem;
+    padding-block: 1.25rem;
+  }
+
+}

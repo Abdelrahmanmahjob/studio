@@ -1,0 +1,363 @@
+.skipLink {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  padding: 0.7rem 1rem;
+  transform: translateY(-150%);
+  border-radius: 0.35rem;
+  background: var(--color-text);
+  color: var(--color-background);
+  font-weight: var(--type-weight-semibold);
+  transition: transform var(--motion-fast) var(--ease-standard);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+}
+
+.header {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition:
+    background-color var(--motion-normal) var(--ease-standard),
+    border-color var(--motion-normal) var(--ease-standard);
+}
+
+.scrolled {
+  border-color: var(--color-border);
+  background: color-mix(in srgb, var(--color-background) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.headerInner {
+  display: grid;
+  width: min(100%, var(--container-width));
+  min-height: 5.25rem;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.desktopNav,
+.headerActions,
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.desktopNav {
+  gap: clamp(1rem, 2.15vw, 2.25rem);
+}
+
+.navLink,
+.contactLink {
+  color: color-mix(in srgb, var(--color-text) 85%, transparent);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-weight-medium);
+  text-decoration: none;
+  transition: color var(--motion-fast) var(--ease-standard);
+}
+
+.navLink:hover,
+.navLink[aria-current="page"] {
+  color: var(--color-text);
+}
+
+.navLink {
+  position: relative;
+  padding-block: 0.45rem;
+}
+
+.navLink::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--color-brand-magenta);
+  content: "";
+  transition: transform var(--motion-normal) var(--ease-standard);
+}
+
+.navLink:hover::after,
+.navLink:focus-visible::after,
+.navLink[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+:dir(rtl) .navLink::after {
+  transform-origin: right;
+}
+
+.brand {
+  --brand-slant: 3.5rem; /* horizontal inset of each slanted side: bigger = steeper */
+
+  position: relative;
+  z-index: 0;
+  justify-self: center;
+  gap: 0.6rem;
+  /* inline padding must clear the slant, or the content overlaps the angled edges */
+  padding: 0.5rem calc(var(--brand-slant) + 1rem) 1.05rem;
+  color: var(--color-text);
+  font-weight: bold;
+  text-decoration: none;
+  /* on the parent, so the shadow follows the clipped shape instead of being cut off */
+  filter: drop-shadow(
+    0 10px 16px color-mix(in srgb, var(--color-pure-black) 22%, transparent)
+  );
+}
+
+.brand::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1px 0 -1.05rem;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - var(--brand-slant)) 80%,
+    var(--brand-slant) 80%
+  );
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  content: "";
+  transition: background-color var(--motion-normal) var(--ease-standard);
+}
+
+.brand:hover::before {
+  background: var(--color-surface-raised);
+}
+
+:dir(rtl) .brandName {
+  letter-spacing: 0;
+}
+
+.brandMark {
+  width: 3.25rem;
+  height: auto;
+}
+
+.headerActions {
+  justify-self: end;
+  gap: 1.1rem;
+}
+
+.languageLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.25rem;
+  color: color-mix(in srgb, var(--color-text) 85%, transparent);
+  font-size: 0.95rem;
+  font-weight: var(--type-weight-semibold);
+  text-decoration: none;
+  transition: color var(--motion-fast) var(--ease-standard);
+}
+
+.languageLink:hover {
+  color: var(--color-brand-magenta-highlight);
+}
+
+.contactLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 1.15rem;
+  border: 1px solid var(--color-brand-magenta);
+  border-radius: 0.2rem;
+  background: var(--color-brand-magenta);
+  color: var(--color-brand-ink);
+  font-weight: var(--type-weight-semibold);
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard);
+}
+
+.contactLink:hover {
+  border-color: var(--color-brand-magenta-highlight);
+  background: var(--color-brand-magenta-highlight);
+  color: var(--color-brand-ink);
+  box-shadow: 0 6px 22px
+    color-mix(in srgb, var(--color-brand-magenta) 22%, transparent);
+  transform: translateY(-1px);
+}
+
+.contactArrow {
+  display: inline-block;
+  transition: translate var(--motion-normal) var(--ease-standard);
+}
+
+:dir(rtl) .contactArrow {
+  transform: scaleX(-1); /* ↗ becomes ↖ */
+}
+
+.contactLink:hover .contactArrow {
+  translate: 2px -2px;
+}
+
+.menuToggle {
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 0.2rem;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--ease-standard);
+}
+
+.menuToggle:hover {
+  border-color: var(--color-brand-magenta);
+}
+
+.menuToggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.mobileNav {
+  display: none;
+}
+
+/* Scroll progress line along the header's bottom edge */
+.progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  transform-origin: left;
+  background: linear-gradient(
+    90deg,
+    var(--color-brand-cyan),
+    var(--color-brand-magenta)
+  );
+  opacity: 0;
+  transition: opacity var(--motion-normal) var(--ease-standard);
+  pointer-events: none;
+}
+
+.progressVisible {
+  opacity: 0.9;
+}
+
+:dir(rtl) .progress {
+  transform-origin: right;
+  background: linear-gradient(
+    270deg,
+    var(--color-brand-cyan),
+    var(--color-brand-magenta)
+  );
+}
+
+.header :is(a, button):focus-visible,
+.skipLink:focus-visible {
+  outline: 2px solid var(--color-brand-magenta);
+  outline-offset: 4px;
+}
+
+@media (max-width: 52rem) {
+  .headerInner {
+    min-height: 4.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .desktopNav,
+  .contactLink {
+    display: none;
+  }
+
+  .brand {
+    grid-column: 1;
+    justify-self: start;
+    gap: 0.45rem;
+    padding: 0;
+  }
+
+  .brand::before {
+    display: none;
+  }
+
+  .brandMark {
+    width: 2.35rem;
+    height: auto;
+  }
+
+  .brandName {
+    font-size: 1.05rem;
+    font-weight: var(--type-weight-semibold);
+  }
+
+  .headerActions {
+    grid-column: 2;
+    gap: 0.9rem;
+  }
+
+  .languageLink {
+    font-size: 0.9rem;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+  }
+
+  .mobileNav {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.5rem var(--container-gutter) 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-background) 96%, transparent);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .mobileNav a {
+    display: flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition:
+      padding var(--motion-fast) var(--ease-standard),
+      color var(--motion-fast) var(--ease-standard);
+  }
+
+  .mobileNav a:last-child {
+    border-bottom: 0;
+    color: var(--color-brand-magenta-highlight);
+  }
+
+  .mobileNav a:hover {
+    padding-inline: 0.35rem;
+    color: var(--color-brand-magenta-highlight);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .navLink,
+  .navLink::after,
+  .contactLink,
+  .contactArrow,
+  .languageLink,
+  .menuToggle,
+  .progress,
+  .mobileNav a,
+  .skipLink {
+    transition-duration: 0.01ms;
+  }
+}

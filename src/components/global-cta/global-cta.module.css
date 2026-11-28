@@ -1,0 +1,340 @@
+.section {
+  position: relative;
+  min-height: clamp(42rem, 82svh, 66rem);
+  overflow: hidden;
+  isolation: isolate;
+  scroll-margin-top: calc(var(--navbar-height, 5rem) + 1rem);
+  background:
+    radial-gradient(
+      ellipse at 79% 15%,
+      color-mix(in srgb, var(--color-brand-magenta) 20%, transparent),
+      transparent 34rem
+    ),
+    radial-gradient(
+      ellipse at 17% 88%,
+      color-mix(in srgb, var(--color-brand-cyan) 16%, transparent),
+      transparent 36rem
+    ),
+    var(--color-brand-navy-deep);
+}
+
+.section::before,
+.section::after {
+  position: absolute;
+  z-index: 4;
+  inset-inline: 0;
+  height: 1px;
+  content: "";
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-brand-cyan),
+    var(--color-brand-magenta),
+    transparent
+  );
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.section::before {
+  top: 0;
+}
+.section::after {
+  bottom: 0;
+}
+
+.orbit {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orbitCard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(9rem, 16vw, 17rem);
+  aspect-ratio: 1.32;
+  overflow: hidden;
+  border: 1px solid
+    color-mix(in srgb, var(--color-brand-ivory) 30%, transparent);
+  border-radius: 1.1rem;
+  background: var(--color-brand-navy-light);
+  box-shadow: 0 1.5rem 4rem
+    color-mix(in srgb, var(--color-pure-black) 40%, transparent);
+  opacity: 0;
+  translate: -50% -50%;
+  will-change: transform, opacity;
+}
+
+.orbitCard::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-brand-cyan) 12%, transparent),
+    transparent 52%,
+    color-mix(in srgb, var(--color-brand-magenta) 23%, transparent)
+  );
+}
+
+.portrait {
+  width: clamp(7.5rem, 12vw, 12rem);
+  aspect-ratio: 0.86;
+}
+.landscape {
+  aspect-ratio: 1.5;
+}
+.wide {
+  aspect-ratio: 1.65;
+}
+.image {
+  object-fit: cover;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  min-height: inherit;
+  place-items: center;
+  padding-block: clamp(5rem, 9vw, 8rem);
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100%, 56rem);
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.content::before {
+  position: absolute;
+  z-index: 0;
+  inset: -1rem -4rem;
+  content: "";
+  background: radial-gradient(
+    ellipse,
+    var(--color-brand-navy-deep) 0%,
+    color-mix(in srgb, var(--color-brand-navy-deep) 97%, transparent) 46%,
+    color-mix(in srgb, var(--color-brand-navy-deep) 86%, transparent) 58%,
+    transparent 78%
+  );
+  pointer-events: none;
+}
+
+.content > :not(.aperture) {
+  position: relative;
+  z-index: 1;
+}
+
+.aperture {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: min(78vw, 39rem);
+  aspect-ratio: 1;
+  color: color-mix(in srgb, var(--color-brand-cyan) 25%, transparent);
+  opacity: 0.28;
+  transform: translate(-50%, -50%);
+}
+
+.aperture svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.aperture circle,
+.aperture path {
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.aperture circle:nth-of-type(2) {
+  color: color-mix(in srgb, var(--color-brand-magenta) 42%, transparent);
+}
+.aperture circle:nth-of-type(3) {
+  color: color-mix(in srgb, var(--color-brand-ivory) 30%, transparent);
+}
+.aperture .core {
+  fill: var(--color-brand-magenta);
+  stroke: none;
+}
+
+.eyebrow {
+  margin: 0 0 1.1rem;
+  color: var(--color-brand-cyan);
+  font-size: var(--type-small-size);
+  font-weight: var(--type-weight-bold);
+  letter-spacing: 0.14em;
+}
+
+[dir="rtl"] .eyebrow {
+  letter-spacing: 0;
+}
+
+.content h2 {
+  max-width: 13ch;
+  margin: 0;
+  color: var(--color-brand-ivory);
+  font-family: var(--font-family-heading);
+  font-size: clamp(3.2rem, 7.5vw, 7rem);
+  font-weight: var(--type-weight-extrabold);
+  letter-spacing: var(--type-display-tracking);
+  line-height: 0.98;
+  text-wrap: balance;
+  text-shadow: 0 0.25rem 2rem
+    color-mix(in srgb, var(--color-pure-black) 28%, transparent);
+}
+
+[dir="rtl"] .content h2 {
+  letter-spacing: 0;
+  line-height: var(--type-display-leading);
+}
+
+.description {
+  max-width: 36rem;
+  margin: 1.25rem 0 0;
+  color: var(--color-brand-ivory-muted);
+  font-size: var(--type-lead-size);
+  line-height: var(--type-body-leading);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  min-height: 3.6rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1.3rem;
+  padding: 0.8rem 1.35rem;
+  border: 1px solid transparent;
+  font-size: 0.88rem;
+  font-weight: var(--type-weight-bold);
+  text-decoration: none;
+  transition:
+    color var(--motion-normal) var(--ease-standard),
+    border-color var(--motion-normal) var(--ease-standard),
+    background-color var(--motion-normal) var(--ease-standard),
+    transform var(--motion-normal) var(--ease-standard);
+}
+
+.primary {
+  background: var(--color-brand-magenta);
+  color: var(--color-brand-ink);
+}
+.primary:hover {
+  transform: translateY(-3px);
+  background: var(--color-brand-magenta-highlight);
+}
+.secondary {
+  border-color: color-mix(in srgb, var(--color-brand-ivory) 36%, transparent);
+  color: var(--color-brand-ivory);
+}
+.secondary:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-brand-cyan);
+  color: var(--color-brand-cyan);
+}
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--color-brand-ivory);
+  outline-offset: 4px;
+}
+
+@media (max-width: 64rem) {
+  .section {
+    min-height: clamp(39rem, 76svh, 54rem);
+  }
+  .orbitCard {
+    width: clamp(8rem, 19vw, 13rem);
+  }
+  .portrait {
+    width: clamp(7rem, 15vw, 10rem);
+  }
+  .content {
+    width: min(100%, 49rem);
+  }
+}
+
+@media (max-width: 38rem) {
+  .section {
+    min-height: 42rem;
+  }
+  .orbitCard {
+    width: 31vw;
+    border-radius: 0.75rem;
+  }
+  .portrait {
+    width: 26vw;
+  }
+  .orbitCard:nth-child(1),
+  .orbitCard:nth-child(6) {
+    display: none;
+  }
+  .container {
+    padding-block: 4rem;
+  }
+  .content {
+    padding: 1.5rem 0.25rem;
+  }
+  .content::before {
+    inset: -1rem -1rem;
+  }
+  .content h2 {
+    max-width: 10ch;
+    font-size: clamp(3rem, 13.5vw, 4.5rem);
+  }
+  .description {
+    max-width: 19rem;
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+  .actions {
+    width: min(100%, 22rem);
+    align-items: stretch;
+    flex-direction: column;
+    margin-top: 1.5rem;
+  }
+  .primary,
+  .secondary {
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbitCard {
+    will-change: auto;
+  }
+  .primary,
+  .secondary {
+    transition: none;
+  }
+}
+
+.primary span,
+.secondary span {
+  display: inline-block;
+}
+
+[dir="rtl"] .primary span,
+[dir="rtl"] .secondary span {
+  transform: scaleX(-1);
+}
