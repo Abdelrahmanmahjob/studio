@@ -31,9 +31,13 @@ export default function Hero() {
       }
 
       const compact = window.matchMedia("(max-width: 48rem)").matches;
+      // Clear the pre-hydration CSS transform/opacity rules before GSAP reads computed styles.
+      hero.dataset.intro = "play";
       const timeline = createHeroIntro(hero, { compact });
-      hero.dataset.intro = timeline ? "play" : "skip";
-      if (!timeline) return;
+      if (!timeline) {
+        hero.dataset.intro = "skip";
+        return;
+      }
 
       if (compact) timeline.timeScale(1.2);
       createHeroExit(hero);

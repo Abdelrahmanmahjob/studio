@@ -130,8 +130,8 @@ export function createHeroIntro(scope: HTMLElement, { compact }: IntroOptions) {
     )
     .fromTo(
       lines,
-      { yPercent: 115 },
-      { yPercent: 0, duration: 0.85, stagger: 0.12, ease: "power4.out" },
+      { y: 0, yPercent: 115 },
+      { y: 0, yPercent: 0, duration: 0.85, stagger: 0.12, ease: "power4.out" },
       1.3,
     )
     .fromTo(
